@@ -74,7 +74,12 @@ h1{font-size:clamp(38px,5.4vw,68px);background:var(--grad);-webkit-background-cl
 /* missões */
 .hab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px;border-radius:18px;background:var(--glass);border:1px solid var(--line);transition:border-color .2s,background .2s}
 .hab:has(button.on){border-color:#3df2c855;background:#3df2c80d}.hab:has(button.half.on){border-color:#ff9a3c55;background:#ff9a3c0d}
-.grpT{margin:18px 2px 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua)}.grpT:first-child{margin-top:4px}.grpT span{letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut);margin-left:6px}.grpT.bon{color:#ffd166}.hab.bn{opacity:.92}.ckb{display:flex;align-items:center;gap:8px;white-space:nowrap}label.ckb input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#ffd166}.ckb{min-height:46px;color:var(--ink)}#dOntem:disabled{opacity:.35;cursor:not-allowed}
+.grpT{margin:18px 2px 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua)}.grpT:first-child{margin-top:4px}.grpT span{letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut);margin-left:6px}.grpT.bon{color:#ffd166}.hab.bn{opacity:.92}.ckb{display:flex;align-items:center;gap:8px;white-space:nowrap}label.ckb input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#ffd166}.ckb{min-height:46px;color:var(--ink)}body.finLock .priv{filter:blur(10px);pointer-events:none;user-select:none}#finLockV{display:none}body.finLock #finLockV{display:block}body.finLock #dinheiro .grid2,body.finLock #dinheiro .phead{display:none}
+#finLockV{text-align:center;padding:56px 20px;border-radius:22px;background:var(--glass);border:1px solid var(--line)}#finLockV .lkI{font-size:46px;margin-bottom:8px}#finLockV h3{margin:0 0 6px;font-size:22px}
+#cash.lck{cursor:pointer;pointer-events:auto;color:#cfd6e4}.pinM{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(4,6,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:20px}.pinM[hidden]{display:none}
+.pinM form{width:min(340px,100%);background:#0e1220;border:1px solid var(--line);border-radius:24px;padding:26px 22px;text-align:center;display:grid;gap:12px}.pinM h3{margin:0;font-size:21px}.pinM input{text-align:center;font-size:26px;letter-spacing:.5em}.pinM input.pw{font-size:16px;letter-spacing:0}.pinM .err{color:#ff7a7a;min-height:18px;margin:0;font-size:14px}.pinM .lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;min-height:0}
+.shake{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#dOntem:disabled{opacity:.35;cursor:not-allowed}
 .hab b{font-size:17px;font-weight:600}.hab small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .hs{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--org);font-weight:800;margin-left:8px;vertical-align:1px}
 .btns{display:flex;gap:6px}
@@ -205,6 +210,7 @@ details.mgd summary{cursor:pointer;color:var(--mut);font-size:14px;margin-top:10
 </div></section>
 
 <section class="panel" id="dinheiro" hidden><div class="wrap">
+  <div id="finLockV"><div class="lkI">🔒</div><h3>Finanças privadas</h3><p class="mut" style="margin:0 0 18px">O saldo e o extrato estão escondidos.</p><button class="pri" data-act="finUnlock">Desbloquear</button></div>
   <div class="phead"><h2 id="mesT">Dinheiro</h2><div class="row"><button data-act="mes" data-v="-1" aria-label="Mês anterior">‹</button><button data-act="mes" data-v="1" aria-label="Mês seguinte">›</button></div></div>
   <div class="grid2">
     <div class="card"><div class="sum" id="sum"></div><h3>Gastos por categoria</h3><div id="cats"></div><div id="ents" style="margin-top:16px"></div></div>
@@ -248,10 +254,13 @@ details.mgd summary{cursor:pointer;color:var(--mut);font-size:14px;margin-top:10
     <div class="card"><h3>Hábitos</h3><p class="mut" style="margin-top:0">Muda o nome ou a versão mínima e carrega Enter para guardar. Para apagar, carrega duas vezes.</p><div id="eh"></div><button data-act="addH" style="margin-top:14px">Adicionar hábito</button></div>
     <div class="card"><h3>Contratos semanais</h3><p class="mut" style="margin-top:0">Objetivos da semana com recompensa grande. Recomeçam todas as segundas.</p><div id="ec"></div><button data-act="addC" style="margin-top:12px">Adicionar contrato</button></div>
     <div class="card stack"><h3>Lembretes</h3><p class="mut" style="margin:0">Uma notificação de manhã com as missões do dia e outra à noite se faltar alguma. No iPhone só funciona com a app adicionada ao ecrã principal.</p><button data-act="push" id="pushB">Ativar lembretes</button><p class="mut" id="pushS"></p></div>
+    <div class="card stack"><h3>Cadeado das finanças</h3><p class="mut" style="margin:0" id="pinS"></p>
+      <label id="pinL">Código (4 a 8 números)<input id="pin1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"></label>
+      <div class="row"><button class="pri" data-act="pinSet" id="pinSetB">Ativar cadeado</button><button data-act="pinLock" id="pinLockB">Bloquear agora</button><button class="del" data-act="pinOff" id="pinOffB">Remover cadeado</button></div></div>
     <div class="card stack"><h3>Personagem</h3>
       <label>Nome<input id="sNome" maxlength="30"></label>
       <label>Faixa de Jiu Jitsu<select id="sCinto"><option value="branca">Branca</option><option value="azul">Azul</option><option value="roxa">Roxa</option><option value="castanha">Castanha</option><option value="preta">Preta</option></select></label>
-      <label>Saldo atual da conta (escreve o que tens agora; os registos novos somam ou tiram a partir daqui)<input id="sSaldo" inputmode="decimal" placeholder="0"></label>
+      <label class="priv">Saldo atual da conta (escreve o que tens agora; os registos novos somam ou tiram a partir daqui)<input id="sSaldo" inputmode="decimal" placeholder="0"></label>
       <label>Moeda<select id="sMoeda"><option>CHF</option><option>EUR</option></select></label>
       <p class="mut">Tudo fica guardado automaticamente na tua conta.</p><div class="row"><button data-act="backup">Descarregar cópia de segurança</button><button data-act="logout">Sair</button></div><p class="mut" id="who"></p>
       <label>Mudar palavra-passe<input id="cp" type="password" autocomplete="new-password" minlength="6" placeholder="Nova palavra-passe (6+ caracteres)"></label><button data-act="chpw">Guardar nova palavra-passe</button>
@@ -266,6 +275,10 @@ details.mgd summary{cursor:pointer;color:var(--mut);font-size:14px;margin-top:10
 <p class="mut" id="am"></p></form>
 <form id="nf" hidden><img src="logo-1pct-192.png" alt=""><h1>Nova palavra-passe</h1><label>Nova palavra-passe<input id="np" type="password" autocomplete="new-password" minlength="6" required></label><button class="pri">Guardar</button><p class="mut" id="nm"></p></form></div>
 <div class="toast" id="toast"></div>
+<div class="pinM" id="pinM" hidden><form id="pinF"><div style="font-size:38px">🔒</div><h3 id="pinT">Código das finanças</h3>
+<input id="pinI" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+<input id="pinPw" class="pw" type="password" autocomplete="current-password" placeholder="Palavra-passe da conta" hidden>
+<p class="err" id="pinE"></p><button class="pri" type="submit">Desbloquear</button><button type="button" id="pinX">Cancelar</button><button type="button" class="lnk" id="pinFg">Esqueci-me do código</button></form></div>
 <div id="bauM" class="bauM" hidden><div class="bauBox"><div class="bauRar" id="bauRar">…</div><svg viewBox="0 0 120 100" width="150" id="bauSvg" class="shake"><rect x="14" y="44" width="92" height="48" rx="8" fill="#6b3a1d"/><path d="M14 46c0-22 18-34 46-34s46 12 46 34z" fill="#8a4c24"/><rect x="52" y="10" width="16" height="82" fill="#ffcf5a"/><rect x="14" y="40" width="92" height="8" fill="#ffcf5a"/><rect x="50" y="46" width="20" height="18" rx="3" fill="#2a1408"/></svg><div class="bauPr" id="bauPr"></div><button class="pri" id="bauOk" hidden>Recolher</button></div></div>
 <div id="lvUp" class="lvUp" hidden><div><span>Subiste para o</span><b id="lvUpN">Nível 2</b></div></div>
 <canvas id="conf" aria-hidden="true"></canvas>
@@ -312,6 +325,26 @@ function put(path,obj){
   const pr=(Q[path]||Promise.resolve()).then(()=>db.doc(path).set(obj)).catch(e=>toast('Não guardou ('+((e&&(e.code||e.message))||'erro')+'). Tenta outra vez.'));Q[path]=pr;pr.finally(()=>{if(Q[path]===pr)delete Q[path]});
 }
 const setCfg=p=>put('app/config',{...cfg(),...p});
+const FIN_MIN=5;
+const hasPin=()=>!!(cfg().pin&&cfg().pin.h);
+const finLocked=()=>hasPin()&&!(V.finUntil>Date.now());
+async function pinHash(pin,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const FIN={after:null,tries:0,wait:0,
+  open(after){if(!finLocked()){after&&after();return}this.after=after||null;$('#pinM').hidden=false;$('#pinPw').hidden=true;$('#pinI').hidden=false;$('#pinT').textContent='Código das finanças';$('#pinFg').hidden=false;$('#pinE').textContent='';$('#pinI').value='';setTimeout(()=>$('#pinI').focus(),60)},
+  close(){$('#pinM').hidden=true;this.after=null},
+  ok(){V.finUntil=Date.now()+FIN_MIN*60000;this.tries=0;const a=this.after;$('#pinM').hidden=true;this.after=null;render();if(a)a()},
+  lock(){V.finUntil=0;render()}};
+$('#pinX').addEventListener('click',()=>FIN.close());$('#pinF').addEventListener('animationend',()=>$('#pinF').classList.remove('shake'));
+$('#pinFg').addEventListener('click',()=>{$('#pinT').textContent='Entra com a palavra-passe da conta';$('#pinI').hidden=true;$('#pinPw').hidden=false;$('#pinFg').hidden=true;$('#pinE').textContent='';setTimeout(()=>$('#pinPw').focus(),60)});
+$('#pinF').addEventListener('submit',async e=>{e.preventDefault();const f=$('#pinF'),err=t=>{$('#pinE').textContent=t;f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');try{SND.play('undo')}catch(_){}};
+  if(!$('#pinPw').hidden){$('#pinE').textContent='A verificar…';const{error}=await sb.auth.signInWithPassword({email:V.email||'',password:$('#pinPw').value});$('#pinPw').value='';if(error){err('Palavra-passe errada.');return}setCfg({pin:null});toast('Cadeado removido. Podes criar um código novo em Definições.');FIN.ok();return}
+  if(Date.now()<FIN.wait){err('Demasiadas tentativas. Espera '+Math.ceil((FIN.wait-Date.now())/1000)+' s.');return}
+  const v=$('#pinI').value.trim(),pn=cfg().pin;$('#pinI').value='';if(!pn){FIN.ok();return}
+  if(await pinHash(v,pn.s)===pn.h){FIN.ok();try{SND.play('tick')}catch(_){}}else{FIN.tries++;if(FIN.tries>=5){FIN.wait=Date.now()+30000;FIN.tries=0;err('Código errado. Bloqueado 30 s.')}else err('Código errado.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&hasPin()){V.finUntil=0;render()}});
+document.addEventListener('pointerdown',()=>{if(hasPin()&&V.finUntil>Date.now())V.finUntil=Date.now()+FIN_MIN*60000},true);
+setInterval(()=>{const l=finLocked();if(l!==document.body.classList.contains('finLock'))render()},5000);
+$('#cash').addEventListener('click',()=>{if(finLocked())FIN.open()});
 
 const core=()=>{const hs=cfg().habitos,c=hs.filter(h=>!h.bonus);return c.length?c:hs};
 const ontemAberto=()=>lisbonHour()<12;
@@ -435,8 +468,9 @@ function render(){
   {const W=weather().w,dd=skyAt(lisbonHour()).dl;if(typeof SND!=='undefined')SND.amb(W==='tempestade'?'tempestade':W==='chuva'?'chuva':dd<.15?'noite':fd>=1?'festa':'dia')}
   {const hh=lisbonHour();$('#clk').textContent=String(Math.floor(hh)).padStart(2,'0')+':'+String(Math.floor((hh%1)*60+1e-6)).padStart(2,'0')+' Lisboa'}
   const{tot,dl}=balance();
-  const cs=$('#cash');cs.textContent=(tot<0?'-':'')+c.moeda+' '+new Intl.NumberFormat('de-CH',{maximumFractionDigits:0}).format(Math.abs(Math.round(tot)));cs.classList.toggle('neg',tot<0);
-  $('#cashD').textContent=dl?(dl>0?'+':'-')+Math.abs(Math.round(dl))+' hoje':'';
+  const FL=finLocked();document.body.classList.toggle('finLock',FL);const cs=$('#cash');cs.classList.toggle('lck',FL);if(FL){cs.textContent='🔒 '+c.moeda+' ••••';cs.classList.remove('neg');$('#cashD').textContent=''}else{cs.textContent=(tot<0?'-':'')+c.moeda+' '+new Intl.NumberFormat('de-CH',{maximumFractionDigits:0}).format(Math.abs(Math.round(tot)));cs.classList.toggle('neg',tot<0);
+  $('#cashD').textContent=dl?(dl>0?'+':'-')+Math.abs(Math.round(dl))+' hoje':''}
+  {const hp=hasPin();$('#pinS').textContent=hp?(FL?'Ativo e bloqueado.':'Ativo e desbloqueado. Volta a bloquear sozinho ao fim de '+FIN_MIN+' min parado ou quando sais da app.'):'Desligado. Com o cadeado, o saldo e o extrato só aparecem depois de meteres o código.';$('#pinSetB').textContent=hp?'Mudar código':'Ativar cadeado';$('#pinLockB').hidden=!hp||FL;$('#pinOffB').hidden=!hp;$('#pinL').firstChild.textContent=hp?'Código novo (4 a 8 números)':'Código (4 a 8 números)'}
   $('#nome').textContent=c.nome||'A tua personagem';
   $('#lvl').textContent='Nv '+st.L;{const pc=st.L>=LMAX?100:Math.max(0,(st.xp-st.lo)/(st.hi-st.lo)*100);$('#xpt').textContent=st.L>=LMAX?'Nível máximo. Estás no top 1%.':pc.toFixed(2).replace('.',',')+'% · faltam '+(st.hi-st.xp).toLocaleString('pt-PT')+' XP para o Nv '+(st.L+1)}
   $('#xpb').style.width=((st.xp-st.lo)/(st.hi-st.lo)*100).toFixed(1)+'%';
@@ -491,14 +525,14 @@ function render(){
       return `<div class="mg"><h3>${esc(g.titulo)}</h3><span class="due">${esc(dl(g.prazo))}</span><p class="def">${esc(g.def)}</p>${mets}<div class="bar" style="margin-top:14px"><i style="width:${(dn/g.etapas.length*100).toFixed(0)}%"></i></div><p class="mut" style="margin:6px 0 0">${dn} de ${g.etapas.length} etapas concluídas · cada etapa vale 50 XP</p>${nx?`<div class="nxt"><b>Próximo passo:</b> ${esc(nx.txt)} <span class="mut">(${esc(dl(nx.ate))})</span></div>`:'<div class="nxt"><b>Meta concluída!</b></div>'}<details class="mgd"><summary>Ver todas as etapas ▾</summary>${ets}</details></div>`}).join('');}}}
   // aventuras bloqueadas
   {const m=S.metas,av=(m&&m.aventuras)||[];const val=a=>{if(a.tipo==='saldo')return balance().tot;if(a.tipo==='metrica'){const g=(m.metas||[]).find(x=>x.id===a.meta);const x=g&&g.metricas&&g.metricas[a.idx];return x&&x.atual?+x.atual:0}return 0};
-   $('#avent').innerHTML=av.length?`<h3 class="mut" style="margin:26px 0 4px;font-weight:600">Próximas aventuras</h3><div class="av">${av.map(a=>{const v=val(a),ok=v>=a.alvo,pc=Math.max(0,Math.min(1,v/a.alvo));return `<div class="avc ${ok?'open':''}"><span class="lk">${ok?'DESBLOQUEADA':'BLOQUEADA'}</span><b>${esc(a.titulo)}</b><p class="mut" style="margin:0 0 10px">${esc(a.desc||'')}</p><div class="bar"><i style="width:${(pc*100).toFixed(0)}%"></i></div><p class="mut" style="margin:6px 0 0">${ok?'Pronta a começar. Pede-me para a montar.':esc(a.cond)+' · '+Math.round(pc*100)+'%'}</p></div>`}).join('')}</div>`:''}
+   $('#avent').innerHTML=av.length?`<h3 class="mut" style="margin:26px 0 4px;font-weight:600">Próximas aventuras</h3><div class="av">${av.map(a=>{const v=val(a),ok=v>=a.alvo,pc=Math.max(0,Math.min(1,v/a.alvo));return `<div class="avc ${ok?'open':''}"><span class="lk">${ok?'DESBLOQUEADA':'BLOQUEADA'}</span><b>${esc(a.titulo)}</b><p class="mut" style="margin:0 0 10px">${esc(a.desc||'')}</p><div class="${a.tipo==='saldo'?'priv':''}"><div class="bar"><i style="width:${(pc*100).toFixed(0)}%"></i></div></div><p class="mut ${a.tipo==='saldo'&&!ok?'priv':''}" style="margin:6px 0 0">${ok?'Pronta a começar. Pede-me para a montar.':esc(a.cond)+' · '+Math.round(pc*100)+'%'}</p></div>`}).join('')}</div>`:''}
   // bucket
   const b=bucket();$('#bl').innerHTML=b.length?[...b.filter(x=>!x.feito),...b.filter(x=>x.feito)].map(x=>`<div class="bk ${x.feito?'done':''}"><button class="tick ${x.feito?'on':''}" data-act="tglB" data-id="${esc(x.id)}" aria-label="Concluído">✓</button><span>${esc(x.txt)}${x.feito&&x.quando?' <small class="mut">· '+esc(x.quando)+'</small>':''}</span><button class="x" data-act="delB" data-id="${esc(x.id)}" aria-label="Apagar">✕</button></div>`).join(''):'<p class="mut">Ainda vazia.</p>';
   // recompensas
   const rv=r=>r.tipo==='nivel'?st.L:r.tipo==='streak'?Math.max(st.si.cur,st.si.prev):tot;
   const rl=(r,v)=>r.tipo==='saldo'?c.moeda+' '+shortN(v):r.tipo==='nivel'?'Nível '+v:v+(v===1?' dia':' dias');
   const ps=premios().map(r=>{const v=rv(r),got=!!r.resgatado||v>=r.alvo;return{...r,v,got,pct:Math.max(0,Math.min(1,v/r.alvo))}}).sort((x,y)=>(!!x.resgatado-!!y.resgatado)||(y.got-x.got)||(y.pct-x.pct));
-  $('#items').innerHTML=ps.map(r=>`<div class="it ${r.resgatado?'done':r.got?'got':''}"><b>${esc(r.txt)}</b><span class="cond">${esc(rl(r,r.alvo))}${r.tipo==='saldo'?' na conta':r.tipo==='streak'?' seguidos':''}</span><div class="bar"><i style="width:${(r.got?1:r.pct)*100}%"></i></div><span class="mut">${r.resgatado?'Resgatado a '+esc(r.resgatado):r.got?'Desbloqueado!':(r.tipo==='saldo'?esc(c.moeda+' '+shortN(Math.round(r.v))+' de '+shortN(r.alvo)):r.tipo==='nivel'?'Nível '+r.v+' de '+r.alvo:r.v+' de '+r.alvo+' dias')+' · '+Math.floor(r.pct*100)+'%'}</span><div class="row">${r.got&&!r.resgatado?`<button class="pri" data-act="claimR" data-id="${esc(r.id)}">Resgatar</button>`:''}<button class="x del" data-act="delR" data-id="${esc(r.id)}">Apagar</button></div></div>`).join('')||'<p class="mut">Ainda sem recompensas. Adiciona a primeira acima.</p>';
+  $('#items').innerHTML=ps.map(r=>`<div class="it ${r.resgatado?'done':r.got?'got':''}"><b>${esc(r.txt)}</b><span class="cond">${esc(rl(r,r.alvo))}${r.tipo==='saldo'?' na conta':r.tipo==='streak'?' seguidos':''}</span><div class="bar"><i style="width:${(r.got?1:r.pct)*100}%"></i></div><span class="mut ${r.tipo==='saldo'&&!r.resgatado?'priv':''}">${r.resgatado?'Resgatado a '+esc(r.resgatado):r.got?'Desbloqueado!':(r.tipo==='saldo'?esc(c.moeda+' '+shortN(Math.round(r.v))+' de '+shortN(r.alvo)):r.tipo==='nivel'?'Nível '+r.v+' de '+r.alvo:r.v+' de '+r.alvo+' dias')+' · '+Math.floor(r.pct*100)+'%'}</span><div class="row">${r.got&&!r.resgatado?`<button class="pri" data-act="claimR" data-id="${esc(r.id)}">Resgatar</button>`:''}<button class="x del" data-act="delR" data-id="${esc(r.id)}">Apagar</button></div></div>`).join('')||'<p class="mut">Ainda sem recompensas. Adiciona a primeira acima.</p>';
   const nr=ps.filter(r=>!r.got).sort((x,y)=>y.pct-x.pct)[0];$('#nextU').textContent=nr?'Próxima recompensa: '+nr.txt+' ('+Math.floor(nr.pct*100)+'%)':'';
   {const now=new Set(ps.filter(r=>r.got&&!r.resgatado).map(r=>r.id));if(live&&render.gs){const nw=ps.filter(r=>now.has(r.id)&&!render.gs.has(r.id));if(nw.length){toast('Recompensa desbloqueada: '+nw.map(r=>r.txt).join(', '));setTimeout(()=>SND.play('reward'),500)}}if(live)render.gs=now}
   $('#scenes').innerHTML=[['palmeiras','Marginal com palmeiras',15],['cidade','Cidade à noite',30]].map(([id,n,l])=>st.L>=l?`<button class="${off.has(id)?'':'on'}" data-act="tglI" data-id="${id}">${n}</button>`:`<button disabled>${n} · nível ${l}</button>`).join('');
@@ -510,6 +544,11 @@ function render(){
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,c=cfg();
+  if(a==='finUnlock'){FIN.open();return}
+  if(a==='pinLock'){FIN.lock();toast('Finanças bloqueadas.');return}
+  if(a==='pinOff'){FIN.open(()=>{setCfg({pin:null});V.finUntil=0;toast('Cadeado removido.')});return}
+  if(a==='pinSet'){const v=$('#pin1').value.trim();if(!/^[0-9]{4,8}$/.test(v)){toast('O código tem de ter 4 a 8 números.');return}FIN.open(async()=>{const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');const h=await pinHash(v,salt);$('#pin1').value='';setCfg({pin:{s:salt,h}});V.finUntil=0;render();toast('Cadeado ativo. As finanças estão bloqueadas.')});return}
+  if(a==='backup'&&finLocked()){FIN.open(()=>b.click());return}
   if(a==='dia'){if(b.dataset.v!=='0'&&!ontemAberto()){toast('Só podes corrigir ontem até ao meio-dia.');return}V.off=b.dataset.v==='0'?0:-1;render()}
   if(a==='mark'||a==='cAdd'||a==='tglE'||a==='tglB'){const r=b.getBoundingClientRect();render.fxAt={x:r.left+r.width/2,y:r.top}}
   if(a==='mark'){if(V.off!==0&&!ontemAberto()){V.off=0;render();toast('O dia de ontem fechou ao meio-dia.');return}const k=shift(today(),V.off),v=+b.dataset.v,o=S.dias[k]||{h:{}},h={...(o.h||{})};const un=h[id]===v;if(un)delete h[id];else h[id]=v;const was=full(k);const cr=core();put('dias/'+k,{h,tot:cr.length,core:cr.map(x=>x.id)});if(!was&&realFull(k)){toast('Dia completo! Abre o baú.');SND.play('day');confetti(140)}else SND.play(un?'undo':v===2?'done':'min')}
@@ -665,7 +704,7 @@ function renderGame(st,J){
    let inn=0,out=0;for(const m in S.fin)for(const e of (S.fin[m].items||[]))if(e.d>=wkS&&e.d<=shift(wkS,6)){if(e.t==='in')inn+=e.v;else out+=e.v}
    const rv=(J.revisoes||{})[wkS]||{};
    $('#rev').innerHTML=`<div class="card" style="margin-bottom:18px"><h3 style="margin:0;color:var(--ink);font-size:20px;font-family:Anton,sans-serif;font-weight:400">Revisão da semana</h3><p class="mut" style="margin:4px 0 0">${parse(wkS).toLocaleDateString('pt-PT',{day:'numeric',month:'short'})} a ${parse(shift(wkS,6)).toLocaleDateString('pt-PT',{day:'numeric',month:'short'})}</p>
-   <div class="rv"><div><span>Missões cumpridas</span><b>${Math.round(pct*100)}%</b></div><div><span>XP das missões</span><b>${xpw}</b></div><div><span>Entrou</span><b>${esc(shortN(inn))}</b></div><div><span>Saiu</span><b>${esc(shortN(out))}</b></div></div>
+   <div class="rv"><div><span>Missões cumpridas</span><b>${Math.round(pct*100)}%</b></div><div><span>XP das missões</span><b>${xpw}</b></div><div class="priv"><span>Entrou</span><b>${esc(shortN(inn))}</b></div><div class="priv"><span>Saiu</span><b>${esc(shortN(out))}</b></div></div>
    ${rate.length?`<p style="margin:6px 0">Mais forte: <b>${esc(rate[0].n)}</b> (${Math.round(rate[0].r*100)}%) · A melhorar: <b>${esc(rate[rate.length-1].n)}</b> (${Math.round(rate[rate.length-1].r*100)}%)</p>`:''}
    <label>O foco da próxima semana${rv.foco?'':' (+50 XP ao guardar)'}<input id="revF" maxlength="120" value="${esc(rv.foco||'')}" placeholder="ex.: 50 contactos a alojamentos e 5 criativos"></label><button data-act="revS" data-w="${wkS}" style="margin-top:10px">Guardar revisão</button></div>`}
   renderRivais(st);
@@ -695,7 +734,7 @@ async function start(){
   try{await loadJS('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js')}catch(e){status('Sem internet. A mostrar a última cópia guardada neste telemóvel.');try{const l=JSON.parse(localStorage.getItem(LS));if(l)S=Object.assign(S,l)}catch(x){}render();return}
   sb=window.supabase.createClient('https://czpmrmyubbqofzcbmgdb.supabase.co','sb_publishable_AdfnVFYozK79nudKomuxww_-924Ep-5',{auth:{persistSession:true,autoRefreshToken:true}});
   db={doc:p=>({set:o=>sb.from('docs').upsert({path:p,data:o},{onConflict:'user_id,path'}).then(r=>{if(r.error)throw r.error;lsSave()})})};
-  const go=async ses=>{if(!ses){$('#auth').hidden=false;return}$('#auth').hidden=true;$('#who').textContent='Ligado como '+ses.user.email;status('A carregar…');try{await loadAll()}catch(e){status('Não foi possível carregar os dados. Verifica a internet.')}};
+  const go=async ses=>{if(!ses){$('#auth').hidden=false;return}$('#auth').hidden=true;$('#who').textContent='Ligado como '+ses.user.email;V.email=ses.user.email;status('A carregar…');try{await loadAll()}catch(e){status('Não foi possível carregar os dados. Verifica a internet.')}};
   const{data:{session}}=await sb.auth.getSession();go(session);
   sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){$('#auth').hidden=false;$('#af').hidden=true;$('#nf').hidden=false;return}if(ev==='SIGNED_IN'&&$('#auth').hidden===false)go(ses);if(ev==='SIGNED_OUT')$('#auth').hidden=false});
   const refresh=()=>{if(!document.hidden&&live&&!Object.keys(Q).length)loadAll().catch(()=>{})};document.addEventListener('visibilitychange',refresh);window.addEventListener('focus',refresh);window.addEventListener('pageshow',refresh);setInterval(refresh,45000);
